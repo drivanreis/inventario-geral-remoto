@@ -1,0 +1,302 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #0a0e27;
+  color: #e0e0e0;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-size: 1.5rem;
+  color: #00ff88;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.header {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  padding: 2rem;
+  text-align: center;
+  border-bottom: 2px solid #00ff88;
+}
+
+.header h1 {
+  color: #00ff88;
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.header p {
+  color: #888;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem;
+}
+
+.form {
+  background: #1a1a2e;
+  padding: 2rem;
+  border-radius: 8px;
+  border: 1px solid #00ff88;
+}
+
+.form h2 {
+  color: #00ff88;
+  margin-bottom: 1.5rem;
+}
+
+.form input, .form select {
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  background: #0a0e27;
+  border: 1px solid #333;
+  border-radius: 4px;
+  color: #e0e0e0;
+  font-size: 1rem;
+}
+
+.form input:focus, .form select:focus {
+  outline: none;
+  border-color: #00ff88;
+}
+
+.form button {
+  width: 100%;
+  padding: 0.75rem;
+  background: #00ff88;
+  color: #0a0e27;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.form button:hover {
+  background: #00cc6a;
+}
+
+.targets h2 {
+  color: #00ff88;
+  margin-bottom: 1.5rem;
+}
+
+.empty {
+  color: #888;
+  text-align: center;
+  padding: 2rem;
+}
+
+.target-card {
+  background: #1a1a2e;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  border: 1px solid #333;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.target-card.critical {
+  border: 2px solid #ff4444;
+  box-shadow: 0 0 10px rgba(255, 68, 68, 0.3);
+}
+
+.target-card:hover {
+  border-color: #00ff88;
+}
+
+.target-info h3 {
+  color: #00ff88;
+  margin-bottom: 0.5rem;
+}
+
+.target-info p {
+  color: #888;
+  margin-bottom: 0.25rem;
+}
+
+.status {
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+
+.status.pending {
+  background: #ffa500;
+  color: #0a0e27;
+}
+
+.status.investigating {
+  background: #0066ff;
+  color: #fff;
+}
+
+.status.containing {
+  background: #ff9500;
+  color: #0a0e27;
+}
+
+.status.contained {
+  background: #00cc6a;
+  color: #0a0e27;
+}
+
+.status.resolved {
+  background: #0066ff;
+  color: #fff;
+}
+
+.priority {
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: bold;
+}
+
+.priority.low {
+  background: #00ff88;
+  color: #0a0e27;
+}
+
+.priority.medium {
+  background: #ffa500;
+  color: #0a0e27;
+}
+
+.priority.high {
+  background: #ff6600;
+  color: #fff;
+}
+
+.priority.critical {
+  background: #ff4444;
+  color: #fff;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.actions {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #333;
+}
+
+.actions p {
+  color: #00ff88;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.actions ul {
+  list-style: none;
+  padding: 0;
+}
+
+.actions li {
+  color: #888;
+  font-size: 0.875rem;
+  padding: 0.25rem 0;
+  padding-left: 1rem;
+  position: relative;
+}
+
+.actions li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: #00ff88;
+}
+
+.target-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #333;
+}
+
+.action-btn {
+  padding: 0.5rem 1rem;
+  background: #333;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s;
+  font-size: 0.875rem;
+}
+
+.action-btn:hover {
+  background: #555;
+}
+
+.action-btn.investigate {
+  background: #0066ff;
+}
+
+.action-btn.investigate:hover {
+  background: #0052cc;
+}
+
+.action-btn.contain {
+  background: #ff9500;
+  color: #0a0e27;
+}
+
+.action-btn.contain:hover {
+  background: #cc7700;
+}
+
+.action-btn.contained {
+  background: #00cc6a;
+  color: #0a0e27;
+}
+
+.action-btn.contained:hover {
+  background: #009950;
+}
+
+.delete-btn {
+  padding: 0.5rem 1rem;
+  background: #ff4444;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.delete-btn:hover {
+  background: #cc0000;
+}
+
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+}
